@@ -1,5 +1,7 @@
 # WinCC Classic MCP 0.28.0
 
+[MIT License](LICENSE)
+
 [XML, типы, тексты и пользователи](library.md)
 
 [Tag Management, Alarm Logging, Tag Logging, ComAp и симулятор](tag_management.md)
