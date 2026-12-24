@@ -1,0 +1,45 @@
+// Compile with .NET Framework x86. Private stdin protocol from library_ops.py.
+using System;
+using System.IO;
+using System.Text;
+using System.Web.Script.Serialization;
+class ProjectGdo {
+ public class Member {public string name;public int code,size;}
+ public class Job {public string action,project,name,type;public Member[] members;public int size,id,typeId;}
+ static void Main(){
+  Console.InputEncoding=new UTF8Encoding(false);
+  Job j=new JavaScriptSerializer().Deserialize<Job>(Console.In.ReadToEnd());
+  bool user=j.action=="group"||j.action=="removeGroup";
+  var id=user?"55449911-1705-11D2-8D24-0060973851E5":"798A8149-9C8A-11D1-A561-0060973BD5CE";
+  dynamic o=Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid(id)));
+  o.Connect(j.project);
+  string stage="start";
+  try{
+   if(user){
+    if(j.id<=1000||j.id>9999)throw new ArgumentException();
+    stage=j.action;
+    if(j.action=="group"){
+     dynamic g=o.CreateObject(1);
+     g.UserID=j.id;g.Name=j.name;g.GroupID=-1;g.ExpireTime=1024;g.Commit(1);
+    }else{o.RemoveObject(1,j.id);o.Flush();}
+   }else if(j.action=="structure"){
+    stage="definition";
+    dynamic t=o.CreateObject(12);t.Name=j.name;t.UserTypeClass="STRUCTURE";t.ChannelUnitID=0;t.UserTypeLength=j.size;t.Commit(true);
+    dynamic u=o.ModifyObject(12,j.name);
+    int offset=0,index=0;
+    foreach(Member f in j.members){
+     stage=f.name;
+     dynamic m=o.CreateObject(11);m.Name=f.name;m.UserTypeID=u.UserTypeID;m.UserTypeName=j.name;
+     m.StructTypeMemberNumber=++index;m.TagTypeID=f.code;m.OsDataSize=f.size;m.AsOffset=offset;m.VarFlags=2;
+     m.Commit(true);offset+=f.size;
+    }
+   }else if(j.action=="instance"){
+    stage="instance";
+    dynamic a=o.CreateObject(10);a.Name=j.name;a.TagTypeID=j.typeId;a.TypeName=j.type;a.VarFlags=2;
+    a.UseRealTypeInstance=true;a.OsDataSize=j.size;a.Commit(true);
+   }else throw new ArgumentException();
+   Console.Write("ok");
+  }catch(Exception e){Console.Write(stage+" "+e.HResult);}
+  finally{o.Disconnect();}
+ }
+}

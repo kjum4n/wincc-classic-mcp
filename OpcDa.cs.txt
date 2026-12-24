@@ -1,0 +1,122 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Web.Script.Serialization;
+using System.Text;
+using OpcRcw.Da;
+
+class DaReader:IDisposable {
+    object server,group;
+    int handle;
+    int[] handles;
+    string[] names;
+    static JavaScriptSerializer json=new JavaScriptSerializer();
+    [DllImport("oleaut32.dll")] static extern int VariantClear(IntPtr value);
+    static void Free(IntPtr p){if(p!=IntPtr.Zero)Marshal.FreeCoTaskMem(p);}
+    static void Release(object o){if(o!=null&&Marshal.IsComObject(o))Marshal.FinalReleaseComObject(o);}
+    public void Dispose(){
+        try{if(group!=null)((IOPCServer)server).RemoveGroup(handle,1);}
+        finally{Release(group);Release(server);}
+    }
+    public void Open(object instance,string[] ids){
+        server=instance;names=ids;
+        if(ids==null||server is IOPCItemIO)return;
+        var iid=typeof(IOPCItemMgt).GUID;int cycle;
+        ((IOPCServer)server).AddGroup("Mcp"+Guid.NewGuid().ToString("N"),1,500,1,IntPtr.Zero,IntPtr.Zero,0,out handle,out cycle,ref iid,out group);
+        int n=ids.Length;
+        var defs=new OPCITEMDEF[n];handles=new int[n];
+        for(int i=0;i<n;i++)defs[i]=new OPCITEMDEF{szAccessPath="",szItemID=ids[i],bActive=1,hClient=i+1};
+        IntPtr results=IntPtr.Zero,errors=IntPtr.Zero;
+        try{
+            ((IOPCItemMgt)group).AddItems(n,defs,out results,out errors);
+            int failure=0;
+            for(int i=0;i<n;i++){
+                int hr=Marshal.ReadInt32(errors,i*4);
+                if(hr<0){failure=hr;continue;}
+                var x=(OPCITEMRESULT)Marshal.PtrToStructure(IntPtr.Add(results,i*Marshal.SizeOf(typeof(OPCITEMRESULT))),typeof(OPCITEMRESULT));
+                handles[i]=x.hServer;Free(x.pBlob);
+            }
+            Marshal.ThrowExceptionForHR(failure);
+        } finally {Free(results);Free(errors);}
+    }
+    public object Browse(string filter,int skip){
+        IEnumString en;
+        ((IOPCBrowseServerAddressSpace)server).BrowseOPCItemIDs(OPCBROWSETYPE.OPC_FLAT,filter,0,1,out en);
+        var list=new List<string>();
+        if(en!=null)try{
+            if(skip>0)en.Skip(skip);
+            int count;var item=new string[1];
+            while(list.Count<100){
+                en.RemoteNext(1,item,out count);
+                if(count!=1)break;
+                list.Add(item[0]);
+            }
+        }finally{Release(en);}
+        return new{items=list,offset=skip};
+    }
+    public object Read(){
+        IntPtr v=IntPtr.Zero,q=IntPtr.Zero,ts=IntPtr.Zero,e=IntPtr.Zero;
+        bool direct=group==null;
+        int n=names.Length,sz=IntPtr.Size==4?16:24;
+        var rows=new List<object>();
+        try{
+            if(direct)((IOPCItemIO)server).Read(n,names,new int[n],out v,out q,out ts,out e);
+            else ((IOPCSyncIO)group).Read(OPCDATASOURCE.OPC_DS_DEVICE,n,handles,out v,out e);
+            for(int i=0;i<n;i++){
+                int hr=Marshal.ReadInt32(e,4*i);
+                if(hr<0){rows.Add(new{error="0x"+hr.ToString("X8")});continue;}
+                IntPtr p=IntPtr.Add(v,i*(direct?sz:16+sz));
+                long stamp=direct?Marshal.ReadInt64(ts,8*i):Marshal.ReadInt64(p,4);
+                int quality=direct?Marshal.ReadInt16(q,2*i):Marshal.ReadInt16(p,12);
+                object value=Marshal.GetObjectForNativeVariant(IntPtr.Add(p,direct?0:16));
+                if(value is Array||value is string||value is DateTime)value=null;
+                rows.Add(new{quality=quality&65535,value=value,stamp=stamp>0?(stamp-116444736000000000L)/10000:0});
+            }
+            return new{api=direct?"DA3":"DA2",rows};
+        }finally{
+            if(v!=IntPtr.Zero && e!=IntPtr.Zero)for(int j=0;j<n;j++)if(Marshal.ReadInt32(e,4*j)>=0)
+                VariantClear(IntPtr.Add(v,j*(direct?sz:16+sz)+(direct?0:16)));
+            Free(v);Free(q);Free(ts);Free(e);
+        }
+    }
+    public class Command{public int index;public string type;public object value;}
+    public object Write(Command cmd){
+        int i=cmd.index;
+        object x;
+        switch(cmd.type){
+            case "bit":x=(bool)cmd.value;break;
+            case "word":x=Convert.ToUInt16(cmd.value);break;
+            case "sword":x=Convert.ToInt16(cmd.value);break;
+            case "dword":x=Convert.ToUInt32(cmd.value);break;
+            case "sdword":x=Convert.ToInt32(cmd.value);break;
+            case "float":x=Convert.ToSingle(cmd.value);break;
+            default:throw new ArgumentException("type");
+        }
+        IntPtr errors=IntPtr.Zero;
+        try{
+            if(group==null)((IOPCItemIO)server).WriteVQT(1,new[]{names[i]},new[]{new OPCITEMVQT{vDataValue=x}},out errors);
+            else ((IOPCSyncIO)group).Write(1,new[]{handles[i]},new[]{x},out errors);
+            Marshal.ThrowExceptionForHR(Marshal.ReadInt32(errors));
+            return new{accepted=true};
+        }finally{Free(errors);}
+    }
+
+
+    public class Query{public string progId;public string[] items;public string filter;public int offset;}
+    [MTAThread] static void Main(){
+        Console.InputEncoding=Console.OutputEncoding=new UTF8Encoding(false);
+        try{
+            var input=json.Deserialize<Query>(Console.ReadLine());
+            using(var r=new DaReader()){
+                object instance=Activator.CreateInstance(Type.GetTypeFromProgID(input.progId,true));
+                r.Open(instance,input.items);
+                if(input.items==null)Console.WriteLine(json.Serialize(r.Browse(input.filter,input.offset)));
+                else {
+                    string line;
+                    while((line=Console.ReadLine())!=null)
+                        Console.WriteLine(json.Serialize(line=="read"?r.Read():r.Write(json.Deserialize<Command>(line))));
+                }
+            }
+        }catch(Exception ex){Console.WriteLine(json.Serialize(new{error="0x"+ex.HResult.ToString("X8")+" "+ex.Message}));}
+    }
+}

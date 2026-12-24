@@ -1,0 +1,1213 @@
+{
+  "comap-demo": {
+    "reference": "Loopback demo",
+    "excluded": [],
+    "messageBytes": 54,
+    "points": [
+      {
+        "name": "MessageCount",
+        "type": "word",
+        "section": "status",
+        "area": "holding",
+        "number": 1,
+        "label": "Message count",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W1",
+        "type": "word",
+        "section": "messages",
+        "area": "holding",
+        "number": 2,
+        "label": "Msg1W1",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W2",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 3,
+        "label": "Msg1W2",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W4",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 5,
+        "label": "Msg1W4",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W6",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 7,
+        "label": "Msg1W6",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W8",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 9,
+        "label": "Msg1W8",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W10",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 11,
+        "label": "Msg1W10",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W12",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 13,
+        "label": "Msg1W12",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W14",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 15,
+        "label": "Msg1W14",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W16",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 17,
+        "label": "Msg1W16",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W18",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 19,
+        "label": "Msg1W18",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W20",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 21,
+        "label": "Msg1W20",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W22",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 23,
+        "label": "Msg1W22",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W24",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 25,
+        "label": "Msg1W24",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W26",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 27,
+        "label": "Msg1W26",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W1",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 29,
+        "label": "Msg2W1",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W3",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 31,
+        "label": "Msg2W3",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W5",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 33,
+        "label": "Msg2W5",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W7",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 35,
+        "label": "Msg2W7",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W9",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 37,
+        "label": "Msg2W9",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W11",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 39,
+        "label": "Msg2W11",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W13",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 41,
+        "label": "Msg2W13",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W15",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 43,
+        "label": "Msg2W15",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W17",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 45,
+        "label": "Msg2W17",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W19",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 47,
+        "label": "Msg2W19",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W21",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 49,
+        "label": "Msg2W21",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W23",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 51,
+        "label": "Msg2W23",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W25",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 53,
+        "label": "Msg2W25",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W27",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 55,
+        "label": "Msg2W27",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W2",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 57,
+        "label": "Msg3W2",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W4",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 59,
+        "label": "Msg3W4",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W6",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 61,
+        "label": "Msg3W6",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W8",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 63,
+        "label": "Msg3W8",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W10",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 65,
+        "label": "Msg3W10",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W12",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 67,
+        "label": "Msg3W12",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W14",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 69,
+        "label": "Msg3W14",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W16",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 71,
+        "label": "Msg3W16",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W18",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 73,
+        "label": "Msg3W18",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W20",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 75,
+        "label": "Msg3W20",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W22",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 77,
+        "label": "Msg3W22",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W24",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 79,
+        "label": "Msg3W24",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W26",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 81,
+        "label": "Msg3W26",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W1",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 83,
+        "label": "Msg4W1",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W3",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 85,
+        "label": "Msg4W3",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W5",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 87,
+        "label": "Msg4W5",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W7",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 89,
+        "label": "Msg4W7",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W9",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 91,
+        "label": "Msg4W9",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W11",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 93,
+        "label": "Msg4W11",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W13",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 95,
+        "label": "Msg4W13",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W15",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 97,
+        "label": "Msg4W15",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W17",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 99,
+        "label": "Msg4W17",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W19",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 101,
+        "label": "Msg4W19",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W21",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 103,
+        "label": "Msg4W21",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W23",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 105,
+        "label": "Msg4W23",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W25",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 107,
+        "label": "Msg4W25",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W27",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 109,
+        "label": "Msg4W27",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W2",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 111,
+        "label": "Msg5W2",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W4",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 113,
+        "label": "Msg5W4",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W6",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 115,
+        "label": "Msg5W6",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W8",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 117,
+        "label": "Msg5W8",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W10",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 119,
+        "label": "Msg5W10",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W12",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 121,
+        "label": "Msg5W12",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W14",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 123,
+        "label": "Msg5W14",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W16",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 125,
+        "label": "Msg5W16",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W18",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 127,
+        "label": "Msg5W18",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W20",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 129,
+        "label": "Msg5W20",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W22",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 131,
+        "label": "Msg5W22",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W24",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 133,
+        "label": "Msg5W24",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W26",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 135,
+        "label": "Msg5W26",
+        "unit": ""
+      }
+    ]
+  },
+  "comap-demo50": {
+    "reference": "Loopback demo",
+    "excluded": [],
+    "messageBytes": 50,
+    "points": [
+      {
+        "name": "MessageCount",
+        "type": "word",
+        "section": "status",
+        "area": "holding",
+        "number": 1,
+        "label": "Message count",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W1",
+        "type": "word",
+        "section": "messages",
+        "area": "holding",
+        "number": 2,
+        "label": "Msg1W1",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W2",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 3,
+        "label": "Msg1W2",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W4",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 5,
+        "label": "Msg1W4",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W6",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 7,
+        "label": "Msg1W6",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W8",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 9,
+        "label": "Msg1W8",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W10",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 11,
+        "label": "Msg1W10",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W12",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 13,
+        "label": "Msg1W12",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W14",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 15,
+        "label": "Msg1W14",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W16",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 17,
+        "label": "Msg1W16",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W18",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 19,
+        "label": "Msg1W18",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W20",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 21,
+        "label": "Msg1W20",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W22",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 23,
+        "label": "Msg1W22",
+        "unit": ""
+      },
+      {
+        "name": "Msg1W24",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 25,
+        "label": "Msg1W24",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W1",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 27,
+        "label": "Msg2W1",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W3",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 29,
+        "label": "Msg2W3",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W5",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 31,
+        "label": "Msg2W5",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W7",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 33,
+        "label": "Msg2W7",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W9",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 35,
+        "label": "Msg2W9",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W11",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 37,
+        "label": "Msg2W11",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W13",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 39,
+        "label": "Msg2W13",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W15",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 41,
+        "label": "Msg2W15",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W17",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 43,
+        "label": "Msg2W17",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W19",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 45,
+        "label": "Msg2W19",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W21",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 47,
+        "label": "Msg2W21",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W23",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 49,
+        "label": "Msg2W23",
+        "unit": ""
+      },
+      {
+        "name": "Msg2W25",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 51,
+        "label": "Msg2W25",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W2",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 53,
+        "label": "Msg3W2",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W4",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 55,
+        "label": "Msg3W4",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W6",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 57,
+        "label": "Msg3W6",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W8",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 59,
+        "label": "Msg3W8",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W10",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 61,
+        "label": "Msg3W10",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W12",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 63,
+        "label": "Msg3W12",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W14",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 65,
+        "label": "Msg3W14",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W16",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 67,
+        "label": "Msg3W16",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W18",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 69,
+        "label": "Msg3W18",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W20",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 71,
+        "label": "Msg3W20",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W22",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 73,
+        "label": "Msg3W22",
+        "unit": ""
+      },
+      {
+        "name": "Msg3W24",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 75,
+        "label": "Msg3W24",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W1",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 77,
+        "label": "Msg4W1",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W3",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 79,
+        "label": "Msg4W3",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W5",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 81,
+        "label": "Msg4W5",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W7",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 83,
+        "label": "Msg4W7",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W9",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 85,
+        "label": "Msg4W9",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W11",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 87,
+        "label": "Msg4W11",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W13",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 89,
+        "label": "Msg4W13",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W15",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 91,
+        "label": "Msg4W15",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W17",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 93,
+        "label": "Msg4W17",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W19",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 95,
+        "label": "Msg4W19",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W21",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 97,
+        "label": "Msg4W21",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W23",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 99,
+        "label": "Msg4W23",
+        "unit": ""
+      },
+      {
+        "name": "Msg4W25",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 101,
+        "label": "Msg4W25",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W2",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 103,
+        "label": "Msg5W2",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W4",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 105,
+        "label": "Msg5W4",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W6",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 107,
+        "label": "Msg5W6",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W8",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 109,
+        "label": "Msg5W8",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W10",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 111,
+        "label": "Msg5W10",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W12",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 113,
+        "label": "Msg5W12",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W14",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 115,
+        "label": "Msg5W14",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W16",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 117,
+        "label": "Msg5W16",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W18",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 119,
+        "label": "Msg5W18",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W20",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 121,
+        "label": "Msg5W20",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W22",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 123,
+        "label": "Msg5W22",
+        "unit": ""
+      },
+      {
+        "name": "Msg5W24",
+        "type": "dword",
+        "section": "messages",
+        "area": "holding",
+        "number": 125,
+        "label": "Msg5W24",
+        "unit": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "archives": [
+    "LabUnits38"
+  ],
+  "tags": [
+    {
+      "archive": "LabUnits38",
+      "name": "G38Power",
+      "source": "G38Power"
+    },
+    {
+      "archive": "LabUnits38",
+      "name": "P38Flow",
+      "source": "P38Flow"
+    }
+  ],
+  "alarms": [
+    {
+      "id": 38001,
+      "bit": 0,
+      "source": "G38High",
+      "text": "Genset high power"
+    },
+    {
+      "id": 38002,
+      "bit": 0,
+      "source": "P38Low",
+      "text": "Pump low flow"
+    },
+    {
+      "id": 38003,
+      "bit": 0,
+      "source": "G38Fault",
+      "text": "Genset trip"
+    },
+    {
+      "id": 38004,
+      "bit": 0,
+      "source": "P38Fault",
+      "text": "Pump trip"
+    }
+  ]
+}

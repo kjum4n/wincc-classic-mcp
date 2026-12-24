@@ -1,0 +1,78 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Web.Script.Serialization;
+class RuntimeRead {
+ static object Prop(object item,string key){return item.GetType().InvokeMember(key,System.Reflection.BindingFlags.GetProperty,null,item,null);}
+ static void Verify(dynamic r,string project,string screen){
+  if(!String.Equals((string)r.ActiveProject.Path,Path.GetDirectoryName(project),StringComparison.OrdinalIgnoreCase)||
+     !String.Equals((string)r.ActiveProject.Name,Path.GetFileNameWithoutExtension(project),StringComparison.OrdinalIgnoreCase)||
+     screen.Length!=0&&!String.Equals((string)r.ActiveScreen.ObjectName,screen,StringComparison.OrdinalIgnoreCase))
+   throw new Exception("Runtime project or active screen mismatch");
+ }
+ [STAThread] static int Main(string[] args){
+  try{
+   dynamic r=Activator.CreateInstance(Type.GetTypeFromProgID("CCHMIRuntime.HMIRuntime",true));
+   Verify(r,args[0],args[1]);
+   var samples=new List<object>();
+   for(int i=0;i<Int32.Parse(args[3]);i++){
+    if(i>0)System.Threading.Thread.Sleep(Int32.Parse(args[4]));
+    Verify(r,args[0],args[1]);
+    var tags=new Dictionary<string,object>();
+    for(int j=7;j<args.Length;j++){
+     dynamic t=r.Tags.Item(args[j]);
+     if(Environment.GetEnvironmentVariable("WINCC_MCP_DIRECT")=="1")t.Read(1);else t.Read();
+     tags.Add(args[j],new {value=t.Value,quality=t.QualityCode});
+    }
+    var objects=new Dictionary<string,object>();
+    foreach(string name in args[6].Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries)){
+     var path=name.Split('/');
+     dynamic obj=r.ActiveScreen.ScreenItems.Item(path[0]);
+     for(int level=1;level<path.Length;level++)obj=obj.Screen.ScreenItems.Item(path[level]);
+     var values=new Dictionary<string,object>();
+     foreach(string key in new[]{"Left","Top","Width","Height","Visible","BackColor","RotationAngle","Text","ForeColor","TagPrefix","PictureName","FaceplateType","TypePDL","ScalingMode","UserData","Type","FillingIndex","FillColor","ReferenceRotationLeft","ReferenceRotationTop"}){
+      try{values[key]=Prop(obj,key);}catch(System.Exception){}
+     }
+     if(values.Count==0)throw new Exception("Cannot read object "+name);
+     objects.Add(name,values);
+    }
+    var controls=new List<object>();
+    foreach(string name in args[5].Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries)){
+     dynamic item=r.ActiveScreen.ScreenItems.Item(name);
+     string type=(string)Prop(item,"Type");
+     var fields=new Dictionary<string,object>();
+     string k=type.StartsWith("CCAxOnlineTrendControl.")?"Trend":type.StartsWith("CCAxOnlineTableControl.")?"ValueColumn":null;
+     if(k==null)throw new Exception("Expected WinCC OnlineTrend or OnlineTable");
+     foreach(string suffix in new[]{"Count","Index","TagName","Provider","Visible"})
+      fields.Add(k+suffix,item.GetType().InvokeMember(k+suffix,System.Reflection.BindingFlags.GetProperty,null,item,null));
+     var series=new List<object>();
+     int size=Convert.ToInt32(fields[k+"Count"]);
+     for(int index=0;index<Math.Min(size,32);index++){
+      dynamic line=k=="Trend"?item.GetTrend(index):item.GetValueColumn(index);
+      series.Add(new {index,name=(string)line.Name,tag=(string)line.TagName,provider=(int)line.Provider,visible=(bool)line.Visible});
+     }
+     controls.Add(new {name,type,visible=(bool)Prop(item,"Visible"),fields,series});
+    }
+    var rows=new List<string[]>();
+    int count=0;
+    if(args[2]!="-"){
+     dynamic table=r.ActiveScreen.ScreenItems.Item(args[2]);
+     if(!((string)Prop(table,"Type")).StartsWith("CCAxOnlineTableControl."))throw new Exception("Expected OnlineTable");
+     dynamic c=table.GetRowCollection();
+     count=c.Count;
+     for(int n=Math.Max(1,count-11);n<=count;n++){
+      dynamic row=c.Item(n);
+      string[] cells=new string[Math.Min(24,(int)row.CellCount)];
+      for(int k=0;k<cells.Length;k++)cells[k]=Convert.ToString(row.CellText(k+1));
+      rows.Add(cells);
+     }
+    }
+    Verify(r,args[0],args[1]);
+    samples.Add(new {utc=DateTime.UtcNow.ToString("o"),tags,count,rows,controls,objects});
+   }
+   Console.OutputEncoding=new System.Text.UTF8Encoding(false);
+   Console.Write(new JavaScriptSerializer().Serialize(new {screen=args[1],table=args[2],samples}));
+   return 0;
+  }catch(Exception e){Console.Error.Write(e.Message);return 1;}
+ }
+}

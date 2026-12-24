@@ -1,0 +1,264 @@
+{
+  "connection": "McpBridge23",
+  "port": 15523,
+  "sources": [
+    {
+      "kind": "rtu",
+      "group": "RTU23",
+      "com": "COM6",
+      "unit": 5,
+      "baud": 19200,
+      "points": [
+        {
+          "name": "McpRtu23",
+          "type": "word",
+          "area": "holding",
+          "number": 1
+        }
+      ]
+    },
+    {
+      "kind": "tcp",
+      "group": "TCP23",
+      "ip": "127.0.0.1",
+      "port": 15502,
+      "unit": 1,
+      "points": [
+        {
+          "name": "McpTcp23",
+          "type": "word",
+          "area": "input",
+          "number": 3
+        },
+        {
+          "name": "McpBit23",
+          "type": "bit",
+          "area": "coil",
+          "number": 1
+        }
+      ]
+    },
+    {
+      "kind": "ua",
+      "group": "UA23",
+      "endpoint": "opc.tcp://127.0.0.1:14840/",
+      "points": [
+        {
+          "name": "McpUA23",
+          "type": "float",
+          "node": "ns=2;s=Temperature"
+        }
+      ]
+    },
+    {
+      "kind": "s7",
+      "group": "Sim300",
+      "ip": "127.0.0.1",
+      "port": 11102,
+      "rack": 0,
+      "slot": 2,
+      "points": [
+        {
+          "name": "McpDB300",
+          "type": "word",
+          "db": 7,
+          "offset": 2
+        }
+      ]
+    },
+    {
+      "kind": "s7",
+      "group": "Sim400",
+      "ip": "127.0.0.1",
+      "port": 11102,
+      "rack": 1,
+      "slot": 3,
+      "points": [
+        {
+          "name": "McpDB400",
+          "type": "word",
+          "db": 7,
+          "offset": 2
+        }
+      ]
+    },
+    {
+      "kind": "s7",
+      "group": "Sim1200",
+      "ip": "127.0.0.1",
+      "port": 11102,
+      "rack": 0,
+      "slot": 1,
+      "points": [
+        {
+          "name": "McpDB1200",
+          "type": "word",
+          "db": 7,
+          "offset": 2
+        }
+      ]
+    },
+    {
+      "kind": "s7",
+      "group": "Sim1500",
+      "ip": "127.0.0.1",
+      "port": 11102,
+      "rack": 0,
+      "slot": 1,
+      "points": [
+        {
+          "name": "McpDB1500",
+          "type": "word",
+          "db": 7,
+          "offset": 2
+        }
+      ]
+    },
+    {
+      "kind": "rtu",
+      "group": "RTU24",
+      "com": "COM6",
+      "unit": 6,
+      "baud": 19200,
+      "points": [
+        {
+          "name": "McpRtu24",
+          "type": "word",
+          "area": "holding",
+          "number": 2
+        }
+      ]
+    },
+    {
+      "kind": "tcp",
+      "ip": "127.0.0.1",
+      "port": 15527,
+      "unit": 7,
+      "group": "Lab27TCP",
+      "pollMs": 200,
+      "points": [
+        {
+          "name": "Lab27TCPPermit",
+          "type": "bit",
+          "area": "discrete",
+          "number": 1
+        },
+        {
+          "name": "Lab27TCPBlock",
+          "type": "bit",
+          "area": "discrete",
+          "number": 2
+        },
+        {
+          "name": "Lab27TCPRun",
+          "type": "bit",
+          "area": "coil",
+          "number": 1,
+          "write": {
+            "permit": "Lab27TCPPermit",
+            "block": "Lab27TCPBlock"
+          }
+        },
+        {
+          "name": "Lab27TCPSet",
+          "type": "word",
+          "area": "holding",
+          "number": 1,
+          "write": {
+            "permit": "Lab27TCPPermit",
+            "block": "Lab27TCPBlock",
+            "min": 0,
+            "max": 100
+          }
+        },
+        {
+          "name": "Lab27TCPTotal",
+          "type": "dword",
+          "area": "holding",
+          "number": 2,
+          "order": "CDAB",
+          "write": {
+            "permit": "Lab27TCPPermit",
+            "block": "Lab27TCPBlock",
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "name": "Lab27TCPPressure",
+          "type": "float",
+          "area": "holding",
+          "number": 4,
+          "order": "BADC",
+          "scale": 0.1
+        }
+      ]
+    },
+    {
+      "kind": "rtu",
+      "com": "COM6",
+      "baud": 19200,
+      "unit": 7,
+      "group": "Lab27RTU",
+      "pollMs": 200,
+      "points": [
+        {
+          "name": "Lab27RTUPermit",
+          "type": "bit",
+          "area": "discrete",
+          "number": 1
+        },
+        {
+          "name": "Lab27RTUBlock",
+          "type": "bit",
+          "area": "discrete",
+          "number": 2
+        },
+        {
+          "name": "Lab27RTURun",
+          "type": "bit",
+          "area": "coil",
+          "number": 1,
+          "write": {
+            "permit": "Lab27RTUPermit",
+            "block": "Lab27RTUBlock"
+          }
+        },
+        {
+          "name": "Lab27RTUSet",
+          "type": "word",
+          "area": "holding",
+          "number": 1,
+          "write": {
+            "permit": "Lab27RTUPermit",
+            "block": "Lab27RTUBlock",
+            "min": 0,
+            "max": 100
+          }
+        },
+        {
+          "name": "Lab27RTUTotal",
+          "type": "dword",
+          "area": "holding",
+          "number": 2,
+          "order": "CDAB",
+          "write": {
+            "permit": "Lab27RTUPermit",
+            "block": "Lab27RTUBlock",
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "name": "Lab27RTUPressure",
+          "type": "float",
+          "area": "holding",
+          "number": 4,
+          "order": "BADC",
+          "scale": 0.1
+        }
+      ]
+    }
+  ],
+  "enableWrites": false
+}

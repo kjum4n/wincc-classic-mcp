@@ -1,0 +1,566 @@
+{
+  "connection": "McpSim37",
+  "port": 15537,
+  "sources": [
+    {
+      "kind": "sim",
+      "group": "Simulator37",
+      "pollMs": 200,
+      "points": [
+        {
+          "name": "Lab37Fault",
+          "type": "word",
+          "signal": "square",
+          "period": 10,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "Lab37RPM",
+          "type": "word",
+          "signal": "triangle",
+          "min": 500,
+          "max": 1500,
+          "period": 20
+        },
+        {
+          "name": "S37MessageCount",
+          "type": "word",
+          "value": 5
+        },
+        {
+          "name": "S37Msg1W1",
+          "type": "word",
+          "value": 22386
+        },
+        {
+          "name": "S37Msg1W2",
+          "type": "dword",
+          "value": 1847610479
+        },
+        {
+          "name": "S37Msg1W4",
+          "type": "dword",
+          "value": 1998612085
+        },
+        {
+          "name": "S37Msg1W6",
+          "type": "dword",
+          "value": 1701576704
+        },
+        {
+          "name": "S37Msg1W8",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg1W10",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg1W12",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg1W14",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg1W16",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg1W18",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg1W20",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg1W22",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg1W24",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg1W26",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W1",
+          "type": "dword",
+          "value": 1399070916
+        },
+        {
+          "name": "S37Msg2W3",
+          "type": "dword",
+          "value": 3772967909
+        },
+        {
+          "name": "S37Msg2W5",
+          "type": "dword",
+          "value": 3991463168
+        },
+        {
+          "name": "S37Msg2W7",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W9",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W11",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W13",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W15",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W17",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W19",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W21",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W23",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W25",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg2W27",
+          "type": "dword",
+          "value": 22386
+        },
+        {
+          "name": "S37Msg3W2",
+          "type": "dword",
+          "value": 1847644910
+        },
+        {
+          "name": "S37Msg3W4",
+          "type": "dword",
+          "value": 4025215202
+        },
+        {
+          "name": "S37Msg3W6",
+          "type": "dword",
+          "value": 3992977408
+        },
+        {
+          "name": "S37Msg3W8",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg3W10",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg3W12",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg3W14",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg3W16",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg3W18",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg3W20",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg3W22",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg3W24",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg3W26",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W1",
+          "type": "dword",
+          "value": 1415934836
+        },
+        {
+          "name": "S37Msg4W3",
+          "type": "dword",
+          "value": 540278784
+        },
+        {
+          "name": "S37Msg4W5",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W7",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W9",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W11",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W13",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W15",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W17",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W19",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W21",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W23",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W25",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg4W27",
+          "type": "dword",
+          "value": 53232
+        },
+        {
+          "name": "S37Msg5W2",
+          "type": "dword",
+          "value": 4007847408
+        },
+        {
+          "name": "S37Msg5W4",
+          "type": "dword",
+          "value": 3940556853
+        },
+        {
+          "name": "S37Msg5W6",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W8",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W10",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W12",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W14",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W16",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W18",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W20",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W22",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W24",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "S37Msg5W26",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "name": "Lab37ramp",
+          "type": "word",
+          "signal": "ramp",
+          "period": 13,
+          "min": 50,
+          "max": 1050
+        },
+        {
+          "name": "Lab37sine",
+          "type": "word",
+          "signal": "sine",
+          "period": 13,
+          "min": 50,
+          "max": 1050
+        },
+        {
+          "name": "Lab37step",
+          "type": "word",
+          "signal": "sequence",
+          "period": 12,
+          "values": [
+            5,
+            10,
+            20,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "model": "genset",
+      "prefix": "G38",
+      "group": "Gen38",
+      "ratedPower": 500,
+      "rampSeconds": 3,
+      "ratedFlow": 100,
+      "ratedPressure": 6,
+      "limits": [
+        {
+          "name": "G38High",
+          "source": "G38Power",
+          "threshold": 400,
+          "hysteresis": 50,
+          "direction": "high"
+        }
+      ],
+      "pollMs": 100,
+      "points": [
+        {
+          "name": "G38State",
+          "type": "word",
+          "value": 0
+        },
+        {
+          "name": "G38RPM",
+          "type": "word",
+          "value": 0
+        },
+        {
+          "name": "G38Fault",
+          "type": "word",
+          "value": 0
+        },
+        {
+          "name": "G38Blocked",
+          "type": "word",
+          "value": 0
+        },
+        {
+          "name": "G38Target",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "G38Breaker",
+          "type": "word",
+          "value": 0
+        },
+        {
+          "name": "G38Frequency",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "G38Voltage",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "G38Power",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "G38Fuel",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "G38Temperature",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "G38Oil",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "G38RunHours",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "G38Energy",
+          "type": "float",
+          "value": 0
+        }
+      ],
+      "kind": "sim"
+    },
+    {
+      "model": "pump",
+      "prefix": "P38",
+      "group": "Pump38",
+      "ratedPower": 30,
+      "rampSeconds": 2,
+      "ratedFlow": 100,
+      "ratedPressure": 6,
+      "limits": [
+        {
+          "name": "P38Low",
+          "source": "P38Flow",
+          "threshold": 20,
+          "hysteresis": 10,
+          "direction": "low"
+        }
+      ],
+      "pollMs": 100,
+      "points": [
+        {
+          "name": "P38State",
+          "type": "word",
+          "value": 0
+        },
+        {
+          "name": "P38RPM",
+          "type": "word",
+          "value": 0
+        },
+        {
+          "name": "P38Fault",
+          "type": "word",
+          "value": 0
+        },
+        {
+          "name": "P38Blocked",
+          "type": "word",
+          "value": 0
+        },
+        {
+          "name": "P38Target",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "P38Flow",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "P38Pressure",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "P38Power",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "P38RunHours",
+          "type": "float",
+          "value": 0
+        },
+        {
+          "name": "P38Volume",
+          "type": "float",
+          "value": 0
+        }
+      ],
+      "kind": "sim"
+    }
+  ]
+}

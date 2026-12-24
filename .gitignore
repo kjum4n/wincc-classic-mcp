@@ -1,0 +1,17 @@
+bin/
+obj/
+__pycache__/
+*.pyc
+*.exe
+*.dll
+*.pdb
+*.bak
+*.mdf
+*.ldf
+*.mcp
+*.pdl
+*.fpt
+*.env
+.env
+.wincc/
+GraphicsDesigner-8.1.csv
