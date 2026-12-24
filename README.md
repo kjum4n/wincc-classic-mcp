@@ -1,4 +1,6 @@
-# WinCC Classic MCP 0.28.0
+# WinCC Classic MCP 0.28.1
+
+[Скачать готовую сборку Windows x64](https://github.com/kjum4n/wincc-classic-mcp/releases/tag/v0.28.1) · [Установка и подключение](INSTALL.md)
 
 [MIT License](LICENSE)
 

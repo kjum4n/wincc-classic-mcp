@@ -1,0 +1,9 @@
+pywin32==312
+Pillow==13.0.0
+olefile==0.47
+openpyxl==3.1.5
+pyserial==3.5
+asyncua==3.0.1
+python-snap7==3.9.0
+svgelements==1.9.6
+defusedxml==0.7.1

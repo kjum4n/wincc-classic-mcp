@@ -8,7 +8,7 @@ using ModelContextProtocol.Server;
 Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 if(args is ["--test-router"]){Classic.TestRouter();return;}
 var options = new McpServerOptions {
-    ServerInfo = new() { Name="wincc-classic", Version="0.28.0" },
+    ServerInfo = new() { Name="wincc-classic", Version="0.28.1" },
     ToolCollection = new()
 };
 foreach (var method in typeof(Classic).GetMethods().Where(m=>m.IsDefined(typeof(McpServerToolAttribute),false)))
