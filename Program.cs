@@ -7,12 +7,18 @@ using ModelContextProtocol.Server;
 
 Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 if(args is ["--test-router"]){Classic.TestRouter();return;}
+Classic.AuditOnly = args is ["--ssh-audit"];
+if(args.Length != 0 && !Classic.AuditOnly) throw new ArgumentException("Unknown profile");
 var options = new McpServerOptions {
-    ServerInfo = new() { Name="wincc-classic", Version="0.28.1" },
+    ServerInfo = new() { Name="wincc-classic", Version="0.30.0" },
     ToolCollection = new()
 };
 foreach (var method in typeof(Classic).GetMethods().Where(m=>m.IsDefined(typeof(McpServerToolAttribute),false)))
-    options.ToolCollection.Add(McpServerTool.Create(method));
+{
+    var tool = McpServerTool.Create(method);
+    if(!Classic.AuditOnly || Classic.RemoteTools.Contains(tool.ProtocolTool.Name))
+        options.ToolCollection.Add(tool);
+}
 await using var server = McpServer.Create(new StdioServerTransport("wincc-classic"), options);
 await server.RunAsync();
 

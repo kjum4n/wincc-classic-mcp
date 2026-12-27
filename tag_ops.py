@@ -285,6 +285,7 @@ def maintenance(s,a):
 def main():
     s=read()
     if r['mode']=='maintenance':return maintenance(s,r['changes'])
+    if r['mode']=='audit30':return dict(tags=s['tags'],connections=s['connections'],total=len(s['tags']))
     if r['mode']=='catalog':
         q=r['filter'].casefold();offset=r['offset']
         hits=[t for t in s['tags'] if any(q in t[k].casefold() for k in ('name','group','connection','address'))]

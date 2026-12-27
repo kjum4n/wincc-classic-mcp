@@ -116,6 +116,15 @@ def analyse(path,mode):
         for i,line in enumerate(a['code'].splitlines(),1):
             if line.lstrip().startswith(("'",'//')):
                 continue
+            target=re.fullmatch(r'(?i)\s*HMIRuntime\s*\.\s*BaseScreenName\s*=\s*"([^"]+)"\s*(?:\x27.*)?',line)
+            if target:
+                picture=target[1]
+                if not picture.lower().endswith('.pdl'):
+                    picture+='.pdl'
+                rows['navigation'].append(dict(object=a['object'],event=a['event'],source=a['name'],line=i,picture=picture))
+            writes=re.search(r'(?i)(?:\.\s*Write\b|\bSetTag\w*\s*\(|\b(?:AckMessage\w*|Acknowledge\w*)\b|\bSmartTags\s*\(.+?\)\s*=)',line)
+            if writes and not re.search(r'(?i)\bTags\s*\(\s*"[^"]+"\s*\)\s*\.\s*Write\b',line):
+                rows['tags'].append(dict(object=a['object'],event=a['event'],source=a['name'],line=i,tag='?',type='possibleWrite',text=line[:512]))
             for t in re.finditer(r'(?i)\bTags\s*\(\s*"([^"\n]+)"\s*\)\s*(?:\.\s*(Read|Write)\b)?',line):
                 rows['tags'].append(dict(object=a['object'],event=a['event'],source=a['name'],line=i,tag=t[1],type=(t[2] or 'literal').lower(),text=line[:512]))
     rows['writes']=[t for t in rows['tags'] if t['type'] in ('write','possibleWrite')]

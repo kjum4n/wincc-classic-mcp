@@ -1,10 +1,12 @@
-# WinCC Classic MCP 0.28.1 для Windows x64
+# WinCC Classic MCP 0.30.0 для Windows x64
+
+[SSH, аудит WebUX, сценарии Runtime и контроль развёртывания](OPERATIONS.md)
 
 Сервер работает локально через стандартные потоки ввода и вывода (stdio). Codex запускает его при подключении. Для MCP не нужны входящий порт, URL или служба Windows. Протоколы связи с оборудованием настраиваются отдельно.
 
 ## 1. Подготовьте компьютер
 
-- Скачайте [WinCC-Classic-MCP-0.28.1-win-x64.zip](https://github.com/kjum4n/wincc-classic-mcp/releases/download/v0.28.1/WinCC-Classic-MCP-0.28.1-win-x64.zip) и [контрольную сумму](https://github.com/kjum4n/wincc-classic-mcp/releases/download/v0.28.1/SHA256SUMS.txt). Архивы Source code предназначены для разработчиков.
+- Скачайте [WinCC-Classic-MCP-0.30.0-win-x64.zip](https://github.com/kjum4n/wincc-classic-mcp/releases/download/v0.30.0/WinCC-Classic-MCP-0.30.0-win-x64.zip) и [контрольную сумму](https://github.com/kjum4n/wincc-classic-mcp/releases/download/v0.30.0/SHA256SUMS.txt). Архивы Source code предназначены для разработчиков.
 - Установите [.NET Runtime 10 x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) и [CPython для Windows](https://www.python.org/downloads/windows/) с pip и venv. Проверена обычная 64-разрядная сборка Python 3.14. Установщик допускает 3.11 и новее при наличии совместимых пакетов. Для вспомогательных EXE требуется .NET Framework 4.x.
 - Для редактирования используйте инженерную станцию с лицензированным WinCC Classic 8.0 или 8.1, Graphics Designer и библиотеками соответствующей версии. Для OPC DA нужны OPC Core Components и OpcRcw.Da.dll. В архив включены собранные адаптеры обеих версий. SDK ODK и компилятор для сборки этих адаптеров пользователю ZIP не нужны. Продукты, ключи и DLL Siemens в ZIP не входят.
 - Устанавливайте под учётной записью пользователя Codex с правом записи в каталог установки. Не используйте общую папку с правом записи для других пользователей.
@@ -14,8 +16,8 @@
 Откройте PowerShell в папке с обоими скачанными файлами. Выполните блок целиком. Для повторной установки выберите новую пустую папку.
 
 ~~~powershell
-$zip = '.\WinCC-Classic-MCP-0.28.1-win-x64.zip'
-$dir = Join-Path $env:LOCALAPPDATA 'WinCC-Classic-MCP\0.28.1'
+$zip = '.\WinCC-Classic-MCP-0.30.0-win-x64.zip'
+$dir = Join-Path $env:LOCALAPPDATA 'WinCC-Classic-MCP\0.30.0'
 $expected = ((Get-Content .\SHA256SUMS.txt -First 1) -split '\s+')[0]
 if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'SHA256 mismatch' }
 if (Test-Path $dir) { throw 'Choose a new directory' }
@@ -30,7 +32,7 @@ python --version
 
 Сценарий проверяет выбор версии WinCC, создаёт локальную папку .venv, устанавливает пакеты из requirements.txt через pip, записывает путь интерпретатора в python-path.txt и опрашивает MCP. При первом запуске нужен доступ к PyPI или локальный комплект пакетов из раздела 3. Сценарий не меняет конфигурацию Codex, проекты, службы, DCOM и брандмауэр.
 
-Признаки успеха — `PASS 10 routing cases`, `No broken requirements found` и `wincc-classic 0.28.1 - 82 tools (stdio OK)`. Самопроверка не требует запуска WinCC, не проверяет лицензию, работу Runtime или обмен с ПЛК.
+Признаки успеха — `PASS 10 routing cases`, `No broken requirements found` и `wincc-classic 0.30.0 - 94 tools (stdio OK)`. Самопроверка не требует запуска WinCC, не проверяет лицензию, работу Runtime или обмен с ПЛК.
 
 ## 3. Если на станции нет интернета
 
@@ -49,7 +51,7 @@ python -m pip download --only-binary=:all: -r requirements.txt -d wheels
 ### Через командную строку Codex
 
 ~~~powershell
-$exe = Join-Path $env:LOCALAPPDATA 'WinCC-Classic-MCP\0.28.1\WinCC.Mcp.exe'
+$exe = Join-Path $env:LOCALAPPDATA 'WinCC-Classic-MCP\0.30.0\WinCC.Mcp.exe'
 codex mcp add wincc_classic -- "$exe"
 codex mcp get wincc_classic
 codex mcp list
@@ -61,7 +63,7 @@ codex mcp list
 
 ~~~toml
 [mcp_servers.wincc_classic]
-command = 'C:\Users\User\AppData\Local\WinCC-Classic-MCP\0.28.1\WinCC.Mcp.exe'
+command = 'C:\Users\User\AppData\Local\WinCC-Classic-MCP\0.30.0\WinCC.Mcp.exe'
 args = []
 startup_timeout_sec = 30
 tool_timeout_sec = 180
@@ -77,7 +79,7 @@ tool_timeout_sec = 180
 {
   "mcpServers": {
     "wincc_classic": {
-      "command": "C:\\Users\\User\\AppData\\Local\\WinCC-Classic-MCP\\0.28.1\\WinCC.Mcp.exe",
+      "command": "C:\\Users\\User\\AppData\\Local\\WinCC-Classic-MCP\\0.30.0\\WinCC.Mcp.exe",
       "args": []
     }
   }

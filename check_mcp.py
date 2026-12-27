@@ -51,6 +51,6 @@ with subprocess.Popen([str(root / 'WinCC.Mcp.exe')], text=True, encoding='utf-8'
             server.kill()
 info = answers[1]['serverInfo']
 names = {t['name'] for t in answers[2]['tools']}
-if info['name'] != 'wincc-classic' or len(names) != 82 or 'wincc_environment' not in names:
+if info['version'] != '0.30.0' or info['name'] != 'wincc-classic' or len(names) != 94 or 'wincc_environment' not in names:
     sys.exit('Unexpected MCP response')
 print(info['name'], info['version'], '-', len(names), 'tools (stdio OK)')

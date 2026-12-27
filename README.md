@@ -1,6 +1,8 @@
-# WinCC Classic MCP 0.28.1
+# WinCC Classic MCP 0.30.0
 
-[Скачать готовую сборку Windows x64](https://github.com/kjum4n/wincc-classic-mcp/releases/tag/v0.28.1) · [Установка и подключение](INSTALL.md)
+[SSH, аудит WebUX, сценарии Runtime и контроль развёртывания](OPERATIONS.md)
+
+[Скачать готовую сборку Windows x64](https://github.com/kjum4n/wincc-classic-mcp/releases/tag/v0.30.0) · [Установка и подключение](INSTALL.md)
 
 [MIT License](LICENSE)
 

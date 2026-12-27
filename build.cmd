@@ -33,6 +33,7 @@ copy /Y graphics.py ..\server06\ >nul || exit /b 1
 copy /Y global.md ..\server06\ >nul || exit /b 1
 copy /Y library.md ..\server06\ >nul || exit /b 1
 copy /Y graphics.md ..\server06\ >nul || exit /b 1
+for %%G in (check_profile.py profile_ssh.py test_local.py test_operations.py OPERATIONS.md) do copy /Y %%G ..\server06\ >nul || exit /b 1
 copy /Y pdl.py ..\server06\ >nul || exit /b 1
 python -c "import openpyxl,sys,olefile,PIL,win32com.client;open('../server06/python-path.txt','w',encoding='utf8').write(sys.executable)" || exit /b 1
 "%windir%\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /nowarn:0649 /platform:x86 /r:Microsoft.CSharp.dll /r:System.Web.Extensions.dll /out:..\server06\ProjectGdo.exe ProjectGdo.cs.txt || exit /b 1
